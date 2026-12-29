@@ -1,0 +1,160 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Falcon Player",
+        "description": "Enter the connection details for your Falcon Player (FPP) instance.",
+        "data": {
+          "host": "Host or IP address",
+          "port": "Port",
+          "ssl": "Use HTTPS",
+          "verify_ssl": "Verify SSL certificate",
+          "scan_interval": "Polling interval (seconds)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Falcon Player",
+        "description": "Update the connection details for your Falcon Player (FPP) instance.",
+        "data": {
+          "host": "Host or IP address",
+          "port": "Port",
+          "ssl": "Use HTTPS",
+          "verify_ssl": "Verify SSL certificate",
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to Falcon Player at the specified address.",
+      "invalid_host": "Please enter a valid hostname or IP address.",
+      "invalid_response": "Connected, but the device did not return a valid FPP status response.",
+      "unknown": "Unexpected error occurred while connecting to Falcon Player."
+    },
+    "abort": {
+      "already_configured": "This Falcon Player instance is already configured.",
+      "unique_id_mismatch": "The device at this address does not match the original Falcon Player instance.",
+      "reconfigure_successful": "Falcon Player configuration updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Falcon Player Options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "verify_ssl": "Verify SSL certificate"
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "playlist": {
+        "name": "Playlist"
+      }
+    },
+    "number": {
+      "volume": {
+        "name": "Volume"
+      }
+    },
+    "switch": {
+      "channel_outputs": {
+        "name": "Channel outputs"
+      },
+      "repeat": {
+        "name": "Repeat"
+      },
+      "test_mode": {
+        "name": "Test mode"
+      }
+    },
+    "button": {
+      "stop_gracefully": {
+        "name": "Stop gracefully"
+      },
+      "stop_after_loop": {
+        "name": "Stop after loop"
+      },
+      "stop_now": {
+        "name": "Stop now"
+      },
+      "next_item": {
+        "name": "Next playlist item"
+      },
+      "prev_item": {
+        "name": "Previous playlist item"
+      },
+      "all_lights_off": {
+        "name": "All lights off"
+      },
+      "restart_fppd": {
+        "name": "Restart FPPD"
+      },
+      "reboot": {
+        "name": "Reboot"
+      },
+      "shutdown": {
+        "name": "Shutdown"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status"
+      },
+      "current_playlist": {
+        "name": "Current playlist"
+      },
+      "current_sequence": {
+        "name": "Current sequence"
+      },
+      "time_elapsed": {
+        "name": "Time elapsed"
+      },
+      "time_remaining": {
+        "name": "Time remaining"
+      },
+      "next_playlist": {
+        "name": "Next playlist"
+      },
+      "scheduler_status": {
+        "name": "Scheduler status"
+      },
+      "mode": {
+        "name": "FPP mode"
+      },
+      "cpu_temperature": {
+        "name": "CPU temperature"
+      },
+      "cpu_usage": {
+        "name": "CPU usage"
+      },
+      "memory_usage": {
+        "name": "Memory usage"
+      },
+      "media_disk_free": {
+        "name": "Media disk free"
+      },
+      "uptime": {
+        "name": "Uptime"
+      }
+    },
+    "binary_sensor": {
+      "fppd_running": {
+        "name": "FPPD running"
+      },
+      "scheduler_enabled": {
+        "name": "Scheduler enabled"
+      },
+      "power_issue": {
+        "name": "Power issue"
+      },
+      "restart_required": {
+        "name": "Restart required"
+      },
+      "global_pause": {
+        "name": "Global pause"
+      }
+    }
+  }
+}

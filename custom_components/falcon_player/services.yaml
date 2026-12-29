@@ -1,0 +1,165 @@
+start_playlist:
+  name: Start playlist
+  description: Start a playlist or sequence on Falcon Player using the Start Playlist command.
+  fields:
+    device_id:
+      name: Device
+      description: Target Falcon Player device (optional when only one player is configured).
+      selector:
+        device:
+          integration: falcon_player
+    config_entry_id:
+      name: Config entry ID
+      description: Optional config entry ID when targeting a specific player.
+      selector:
+        text:
+    playlist:
+      name: Playlist or sequence
+      description: Exact playlist name or sequence filename (e.g. Winter or Winter.fseq).
+      required: true
+      example: Winter
+      selector:
+        text:
+    repeat:
+      name: Repeat
+      description: Loop the playlist continuously.
+      default: false
+      selector:
+        boolean:
+    if_not_running:
+      name: If not running
+      description: Do not restart if this exact playlist is already running.
+      default: false
+      selector:
+        boolean:
+    schedule_protected:
+      name: Schedule protected
+      description: Prevent the FPP scheduler from overriding this playlist.
+      default: false
+      selector:
+        boolean:
+
+run_command:
+  name: Run FPP command
+  description: Execute any named FPP command via POST /api/command/{command}.
+  fields:
+    device_id:
+      name: Device
+      description: Target Falcon Player device (optional when only one player is configured).
+      selector:
+        device:
+          integration: falcon_player
+    config_entry_id:
+      name: Config entry ID
+      description: Optional config entry ID when targeting a specific player.
+      selector:
+        text:
+    command:
+      name: Command name
+      description: Exact FPP command name (e.g. Volume Set, Brightness, Overlay Model Fill).
+      required: true
+      example: Volume Set
+      selector:
+        text:
+    args:
+      name: Arguments
+      description: Ordered list of command arguments passed as a JSON array.
+      default: []
+      example: ["50"]
+      selector:
+        object:
+
+trigger_preset:
+  name: Trigger command preset
+  description: Run a configured FPP command preset by name.
+  fields:
+    device_id:
+      name: Device
+      description: Target Falcon Player device (optional when only one player is configured).
+      selector:
+        device:
+          integration: falcon_player
+    config_entry_id:
+      name: Config entry ID
+      description: Optional config entry ID when targeting a specific player.
+      selector:
+        text:
+    preset_name:
+      name: Preset name
+      description: Exact name of the command preset in FPP.
+      required: true
+      example: Home_Assistant_Play
+      selector:
+        text:
+
+stop:
+  name: Stop playback
+  description: Stop the currently running playlist immediately, gracefully, or after the current loop.
+  fields:
+    device_id:
+      name: Device
+      description: Target Falcon Player device (optional when only one player is configured).
+      selector:
+        device:
+          integration: falcon_player
+    config_entry_id:
+      name: Config entry ID
+      description: Optional config entry ID when targeting a specific player.
+      selector:
+        text:
+    mode:
+      name: Stop mode
+      description: How to stop playback.
+      default: graceful
+      selector:
+        select:
+          options:
+            - label: Graceful
+              value: graceful
+            - label: After current loop
+              value: after_loop
+            - label: Immediate
+              value: now
+
+set_overlay_model:
+  name: Set pixel overlay model
+  description: Set state, fill with an RGB color, or clear a pixel overlay model in FPP.
+  fields:
+    device_id:
+      name: Device
+      description: Target Falcon Player device (optional when only one player is configured).
+      selector:
+        device:
+          integration: falcon_player
+    config_entry_id:
+      name: Config entry ID
+      description: Optional config entry ID when targeting a specific player.
+      selector:
+        text:
+    model:
+      name: Model name
+      description: Exact overlay model name from FPP.
+      required: true
+      example: Candy_Cane_0
+      selector:
+        text:
+    state:
+      name: State
+      description: Optional overlay state (0=Disabled, 1=Enabled, 2=Transparent, 3=Transparent RGB).
+      selector:
+        number:
+          min: 0
+          max: 3
+          mode: box
+    rgb:
+      name: RGB color
+      description: Optional solid RGB color [R, G, B] (0-255 each) to fill the model.
+      example: [255, 0, 0]
+      selector:
+        color_rgb:
+    clear:
+      name: Clear buffer
+      description: Clear the overlay model pixel buffer.
+      default: false
+      selector:
+        boolean:

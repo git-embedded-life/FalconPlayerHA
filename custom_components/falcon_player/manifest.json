@@ -1,0 +1,11 @@
+{
+  "domain": "falcon_player",
+  "name": "Falcon Player",
+  "codeowners": ["@git-embedded-life"],
+  "config_flow": true,
+  "documentation": "https://github.com/git-embedded-life/FalconPlayerHA",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/git-embedded-life/FalconPlayerHA/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
