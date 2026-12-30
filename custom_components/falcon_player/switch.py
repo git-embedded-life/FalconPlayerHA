@@ -67,7 +67,7 @@ class FalconPlayerOutputsSwitch(FalconPlayerEntity, SwitchEntity):
 
 
 class FalconPlayerRepeatSwitch(FalconPlayerEntity, SwitchEntity):
-    """Switch to toggle repeat mode on the running playlist."""
+    """Switch to toggle repeat mode (queued when idle, applied immediately when running)."""
 
     _attr_translation_key = "repeat"
     _attr_icon = "mdi:repeat"
@@ -78,19 +78,14 @@ class FalconPlayerRepeatSwitch(FalconPlayerEntity, SwitchEntity):
 
     @property
     def is_on(self) -> bool:
-        """Return true if repeat mode is enabled."""
-        return self.coordinator.data.repeat_enabled
+        """Return true if repeat mode is enabled or queued for next start."""
+        return self.coordinator.effective_repeat
 
     async def _set_repeat(self, enabled: bool) -> None:
-        if self.coordinator.data.status_name not in ("playing", "paused"):
-            raise HomeAssistantError(
-                "Falcon Player only supports changing repeat mode while a playlist is running."
-            )
         try:
-            await self.coordinator.client.async_set_repeat(enabled)
+            await self.coordinator.async_set_repeat(enabled)
         except FalconPlayerError as err:
             raise HomeAssistantError(f"Failed to set repeat mode: {err}") from err
-        await self.coordinator.async_request_refresh()
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Enable repeat mode."""

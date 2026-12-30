@@ -56,7 +56,7 @@ class FalconPlayerPlaylistSelect(FalconPlayerEntity, SelectEntity):
         self.coordinator.last_selected_playlist = option
         try:
             await self.coordinator.client.async_start_playlist(
-                option, repeat=self.coordinator.data.repeat_enabled
+                option, repeat=self.coordinator.effective_repeat
             )
         except FalconPlayerError as err:
             raise HomeAssistantError(

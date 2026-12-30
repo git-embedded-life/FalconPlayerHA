@@ -148,9 +148,9 @@ class FalconPlayerMediaPlayer(FalconPlayerEntity, MediaPlayerEntity):
 
     @property
     def repeat(self) -> RepeatMode:
-        """Return current repeat mode."""
+        """Return current or queued repeat mode."""
         return (
-            RepeatMode.ALL if self.coordinator.data.repeat_enabled else RepeatMode.OFF
+            RepeatMode.ALL if self.coordinator.effective_repeat else RepeatMode.OFF
         )
 
     @property
@@ -208,7 +208,7 @@ class FalconPlayerMediaPlayer(FalconPlayerEntity, MediaPlayerEntity):
             raise HomeAssistantError("No playlist available to play.")
         await self._run_action(
             self.coordinator.client.async_start_playlist(
-                target, repeat=data.repeat_enabled
+                target, repeat=self.coordinator.effective_repeat
             ),
             f"start playlist '{target}'",
         )
@@ -261,22 +261,18 @@ class FalconPlayerMediaPlayer(FalconPlayerEntity, MediaPlayerEntity):
         )
 
     async def async_set_repeat(self, repeat: RepeatMode) -> None:
-        """Enable or disable repeat mode on the running playlist."""
-        if self.coordinator.data.status_name not in ("playing", "paused"):
-            raise HomeAssistantError(
-                "Falcon Player only supports changing repeat mode while a playlist is running."
-            )
-        await self._run_action(
-            self.coordinator.client.async_set_repeat(repeat != RepeatMode.OFF),
-            "set repeat mode",
-        )
+        """Enable or disable repeat mode (queued if idle, applied immediately if running)."""
+        try:
+            await self.coordinator.async_set_repeat(repeat != RepeatMode.OFF)
+        except FalconPlayerError as err:
+            raise HomeAssistantError(f"Failed to set repeat mode: {err}") from err
 
     async def async_select_source(self, source: str) -> None:
         """Start the selected playlist or sequence."""
         self.coordinator.last_selected_playlist = source
         await self._run_action(
             self.coordinator.client.async_start_playlist(
-                source, repeat=self.coordinator.data.repeat_enabled
+                source, repeat=self.coordinator.effective_repeat
             ),
             f"start '{source}'",
         )
@@ -288,7 +284,7 @@ class FalconPlayerMediaPlayer(FalconPlayerEntity, MediaPlayerEntity):
         self.coordinator.last_selected_playlist = media_id
         await self._run_action(
             self.coordinator.client.async_start_playlist(
-                media_id, repeat=self.coordinator.data.repeat_enabled
+                media_id, repeat=self.coordinator.effective_repeat
             ),
             f"play '{media_id}'",
         )
@@ -304,7 +300,7 @@ class FalconPlayerMediaPlayer(FalconPlayerEntity, MediaPlayerEntity):
             elif data.status_name == "idle" and self.coordinator.last_selected_playlist:
                 await self.coordinator.client.async_start_playlist(
                     self.coordinator.last_selected_playlist,
-                    repeat=data.repeat_enabled,
+                    repeat=self.coordinator.effective_repeat,
                 )
         except FalconPlayerError as err:
             raise HomeAssistantError(f"Failed to turn on Falcon Player: {err}") from err

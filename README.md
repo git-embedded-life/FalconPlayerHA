@@ -50,7 +50,7 @@ Multiple FPP instances are supported; each instance is uniquely identified by it
 ### Controls
 - **Select**: `Playlist` (dropdown of configured playlists; selecting starts playback).
 - **Number**: `Volume` (`0–100%` slider).
-- **Switch**: `Channel outputs`, `Repeat` (requires a running playlist), `Test mode` (config category).
+- **Switch**: `Channel outputs`, `Repeat` (applied immediately when running, or queued for the next playlist start when idle), `Test mode` (config category).
 - **Buttons**:
   - `Stop gracefully`, `Stop after loop`, `Stop now`
   - `Next playlist item`, `Previous playlist item`

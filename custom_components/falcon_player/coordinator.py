@@ -280,6 +280,25 @@ class FalconPlayerDataUpdateCoordinator(DataUpdateCoordinator[FalconPlayerData])
         self._cached_test_mode: dict[str, Any] = {"enabled": 0}
         self._cached_models: list[str] = []
         self.last_selected_playlist: str | None = None
+        self.preferred_repeat: bool | None = None
+
+    @property
+    def effective_repeat(self) -> bool:
+        """Return live repeat state when running, otherwise queued preference."""
+        if self.data and self.data.status_name in ("playing", "paused"):
+            return self.data.repeat_enabled
+        if self.preferred_repeat is not None:
+            return self.preferred_repeat
+        return self.data.repeat_enabled if self.data else False
+
+    async def async_set_repeat(self, enabled: bool) -> None:
+        """Set repeat mode now if running, or remember it for the next playlist start."""
+        self.preferred_repeat = enabled
+        if self.data and self.data.status_name in ("playing", "paused"):
+            await self.client.async_set_repeat(enabled)
+            await self.async_request_refresh()
+        else:
+            self.async_update_listeners()
 
     async def _async_refresh_metadata(self) -> None:
         """Fetch slower-changing metadata from FPP."""
@@ -336,6 +355,9 @@ class FalconPlayerDataUpdateCoordinator(DataUpdateCoordinator[FalconPlayerData])
         cur = status.get("current_playlist")
         if isinstance(cur, dict) and cur.get("playlist"):
             self.last_selected_playlist = str(cur["playlist"])
+
+        if str(status.get("status_name") or "").lower() in ("playing", "paused"):
+            self.preferred_repeat = bool(safe_int(status.get("repeat_mode"), 0))
 
         return FalconPlayerData(
             status=status,
