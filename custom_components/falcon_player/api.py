@@ -258,23 +258,27 @@ class FalconPlayerClient:
 
     async def async_pause_playlist(self) -> Any:
         """Pause the currently running playlist."""
-        return await self._request("POST", "/api/playlists/pause")
+        return await self._request("POST", "/api/playlists/pause", allow_text=True)
 
     async def async_resume_playlist(self) -> Any:
         """Resume a paused playlist."""
-        return await self._request("POST", "/api/playlists/resume")
+        return await self._request("POST", "/api/playlists/resume", allow_text=True)
 
     async def async_stop_playlist(self) -> Any:
         """Immediately stop the currently running playlist."""
-        return await self._request("POST", "/api/playlists/stop")
+        return await self._request("POST", "/api/playlists/stop", allow_text=True)
 
     async def async_stop_gracefully(self) -> Any:
         """Gracefully stop the currently running playlist."""
-        return await self._request("POST", "/api/playlists/stopgracefully")
+        return await self._request(
+            "POST", "/api/playlists/stopgracefully", allow_text=True
+        )
 
     async def async_stop_gracefully_after_loop(self) -> Any:
         """Gracefully stop the currently running playlist at loop end."""
-        return await self._request("POST", "/api/playlists/stopgracefullyafterloop")
+        return await self._request(
+            "POST", "/api/playlists/stopgracefullyafterloop", allow_text=True
+        )
 
     async def async_next_item(self) -> Any:
         """Advance to the next item in the running playlist."""
@@ -287,13 +291,18 @@ class FalconPlayerClient:
     async def async_set_repeat(self, repeat: bool) -> Any:
         """Set repeat mode on the currently running playlist."""
         flag = "true" if repeat else "false"
-        return await self._request("POST", f"/api/playlist/repeat/{flag}")
+        return await self._request(
+            "POST", f"/api/playlist/repeat/{flag}", allow_text=True
+        )
 
     async def async_set_volume(self, volume: int) -> Any:
         """Set system volume (0-100)."""
         level = max(0, min(100, int(round(volume))))
         return await self._request(
-            "POST", "/api/system/volume", json_body={"volume": level}
+            "POST",
+            "/api/system/volume",
+            json_body={"volume": level},
+            allow_text=True,
         )
 
     async def async_set_outputs(self, enabled: bool) -> Any:
@@ -326,7 +335,9 @@ class FalconPlayerClient:
         if "channelSet" not in payload or not payload["channelSet"]:
             payload["channelSet"] = _to_one_based_range(channel_range)
         payload["enabled"] = 1
-        return await self._request("POST", "/api/testmode", json_body=payload)
+        return await self._request(
+            "POST", "/api/testmode", json_body=payload, allow_text=True
+        )
 
     async def async_restart_fppd(self) -> Any:
         """Restart the FPPD daemon."""
