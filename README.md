@@ -19,6 +19,8 @@ Includes local brand icons and logos in `custom_components/falcon_player/brand/`
 
 ### Via HACS (Custom Repository)
 
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=git-embedded-life&repository=FalconPlayerHA&category=integration)
+
 1. In Home Assistant, open **HACS → Integrations → ⋮ → Custom repositories**.
 2. Add `https://github.com/git-embedded-life/FalconPlayerHA` with category **Integration**.
 3. Install **Falcon Player** and restart Home Assistant.
@@ -29,6 +31,8 @@ Includes local brand icons and logos in `custom_components/falcon_player/brand/`
 2. Restart Home Assistant.
 
 ## Configuration
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=falcon_player)
 
 1. Go to **Settings → Devices & Services → Add Integration**.
 2. Search for **Falcon Player**.
